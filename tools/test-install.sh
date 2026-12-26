@@ -80,7 +80,7 @@ check "a look-alike link is foreign and backed up" \
   '[ -L "$T/.claude/CLAUDE.md.pre-dotfiles.bak" ] && [ "$(readlink "$T/.claude/CLAUDE.md")" = "$LAYER/CLAUDE.md" ]'
 check "the Claude Code layer is linked from links.json" '[ "$(readlink "$T/.claude/tools")" = "$LAYER/tools" ]'
 check "settings.json is created with the layer hooks" \
-  'grep -q "reply-in-spanish.mjs""$T/.claude/settings.json" && grep -q "$T/.claude" "$T/.claude/settings.json"'
+  'grep -q "reply-in-spanish.mjs" "$T/.claude/settings.json" && grep -q "$T/.claude" "$T/.claude/settings.json"'
 check "the signing key moves to .gitconfig.local" \
   '[ "$(HOME=$T git config --get user.signingkey)" = ABCDEF0123456789 ] && [ -f "$T/.gitconfig.pre-dotfiles.bak" ]'
 check "the linked gitconfig carries no identity" '[ -z "$(HOME=$T git config --get user.name)" ]'
