@@ -8,6 +8,11 @@ Notable changes to the project. The format follows
 
 ## [Unreleased]
 
+### Removed
+
+- The task panel: `docs/tasks.md`, `.claude/panel.json` and its format check.
+  Pending work is one GitHub issue per task.
+
 ## [2.1.0] - 2026-11-25
 
 The git identity no longer comes from the repo, so a 2.0.0 clone loses it

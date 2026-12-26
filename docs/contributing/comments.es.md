@@ -61,7 +61,7 @@ interval = 86400
   decorativas.
 - Sin código comentado: git lo guarda.
 - `TODO` solo con la condición que lo cierra (`TODO: remove when …`); el trabajo
-  pendiente va a `docs/tasks.md`.
+  pendiente es un issue de GitHub.
 - Los iconos de Nerd Font nunca se escriben como caracteres literales, tampoco
   en un comentario: se nombran por su código (`U+F329 nf-linux-parrot`).
 
@@ -79,7 +79,6 @@ interval = 86400
 | Salida de los scripts (`install.sh`, `uninstall.sh`, `bootstrap.sh`, `70-system/setup.sh`, `tools/`) y nombres de los pasos del CI | Inglés | Un solo texto que los dos idiomas de la documentación citan tal cual |
 | Nombres de los tests | Inglés | Son código, y el CI los imprime |
 | Texto que muestra el escritorio (notificaciones, menús de rofi, etiquetas de polybar) | Español | Es la interfaz que lee su usuario, no código |
-| Texto del panel de tareas y los títulos que lee de `docs/tasks.md` | Español | `docs/tasks.md` se escribe en español |
 
 ## Qué no se comenta
 

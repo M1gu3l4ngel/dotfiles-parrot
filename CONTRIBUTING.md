@@ -25,7 +25,7 @@ and run the checks from its root as a normal user. They are the same ones CI run
 ./tools/check.sh
 ```
 
-The docs, task panel and install test checks need dotfiles-windows cloned in
+The docs, comments and install test checks need dotfiles-windows cloned in
 `~/dotfiles-windows` (`bootstrap.sh` clones it); without it they are skipped locally and only CI
 runs them.
 
@@ -54,8 +54,7 @@ To see what the installer would change on your machine without changing anything
   (`check-docs.mjs` from dotfiles-windows) checks it, links and anchors included.
 - **English** in code comments, script output, CI step names and test names, following
   [docs/contributing/comments.md](docs/contributing/comments.md). The text the desktop shows
-  (notifications, rofi menus), the rules in `.claude/rules/` and the task lists
-  (`docs/tasks.md`, `docs/backlog.md`) are Spanish only.
+  (notifications, rofi menus) and the rules in `.claude/rules/` are Spanish only.
 - **Icons as escapes:** Nerd Font glyphs are written as UTF-8 escapes (`$'\xef\x8c\xa9'`),
   never as literal characters, which editing tools drop.
 - **Plain documentation:** no emojis, commands that copy and work as they are.

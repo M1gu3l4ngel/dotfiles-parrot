@@ -10,9 +10,8 @@
 #   4. Syntax of Neovim's Lua config
 #   5. Valid JSON (oh-my-posh theme, lazy-lock, VSCodium)
 #   6. The sudoers rule and the XKB keymap (visudo and xkbcomp)
-#   7. Public repo hygiene: no font binaries, /home/<user> paths or CRLF; bilingual docs in sync,
-#      comments in English and the panel's format (dotfiles-windows tools); install tests
-#      (tools/test-install.sh)
+#   7. Public repo hygiene: no font binaries, /home/<user> paths or CRLF; bilingual docs in sync
+#      and comments in English (dotfiles-windows tools); install tests (tools/test-install.sh)
 #   8. Secrets in the whole history with gitleaks (if installed)
 #
 # A missing tool is reported and skipped locally; CI installs all of them. Exits non-zero if any
@@ -178,7 +177,7 @@ if [ -z "$crlf" ]; then pass "LF line endings"; else
   echo "$crlf"
 fi
 
-# The bilingual docs and panel checkers are the ones dotfiles-windows shares with every repo: its
+# The docs and comments checkers are the ones dotfiles-windows shares with every repo: its
 # clone next to this one, or CLAUDE_LAYER_DIR in CI. The install tests need the layer too.
 LAYER_DIR="${CLAUDE_LAYER_DIR:-$HOME/dotfiles-windows/50-claude}"
 
@@ -214,8 +213,6 @@ check_comments() {
   return "$code"
 }
 layer_check "check-comments" check_comments
-# docs/tasks.md and docs/backlog.md keep the format the task panel reads.
-layer_check "panel/check" node "$LAYER_DIR/panel/check.mjs" .
 # install.sh and uninstall.sh against a throwaway HOME; the real one is never touched.
 layer_check "test-install" env CLAUDE_LAYER_DIR="$LAYER_DIR" tools/test-install.sh
 

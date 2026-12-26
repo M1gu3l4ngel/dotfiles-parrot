@@ -78,9 +78,9 @@ check "a stale link is redone without a backup" \
   '[ "$(readlink "$T/.config/kitty")" = "$REPO/20-terminal/kitty/.config/kitty" ] && [ ! -e "$T/.config/kitty.pre-dotfiles.bak" ] && [ ! -L "$T/.config/kitty.pre-dotfiles.bak" ]'
 check "a look-alike link is foreign and backed up" \
   '[ -L "$T/.claude/CLAUDE.md.pre-dotfiles.bak" ] && [ "$(readlink "$T/.claude/CLAUDE.md")" = "$LAYER/CLAUDE.md" ]'
-check "the Claude Code layer is linked from links.json" '[ "$(readlink "$T/.claude/panel")" = "$LAYER/panel" ]'
+check "the Claude Code layer is linked from links.json" '[ "$(readlink "$T/.claude/tools")" = "$LAYER/tools" ]'
 check "settings.json is created with the layer hooks" \
-  'grep -q "panel-session-start.mjs" "$T/.claude/settings.json" && grep -q "$T/.claude" "$T/.claude/settings.json"'
+  'grep -q "reply-in-spanish.mjs""$T/.claude/settings.json" && grep -q "$T/.claude" "$T/.claude/settings.json"'
 check "the signing key moves to .gitconfig.local" \
   '[ "$(HOME=$T git config --get user.signingkey)" = ABCDEF0123456789 ] && [ -f "$T/.gitconfig.pre-dotfiles.bak" ]'
 check "the linked gitconfig carries no identity" '[ -z "$(HOME=$T git config --get user.name)" ]'
@@ -119,7 +119,7 @@ check "uninstall dry run changes nothing" '[ -L "$T/.zshrc" ] && [ -e "$T/.zshrc
 
 run "$REPO/uninstall.sh"
 check "uninstall restores the original file" '[ ! -L "$T/.zshrc" ] && [ "$(cat "$T/.zshrc")" = mine ]'
-check "uninstall removes the layer links" '[ ! -L "$T/.claude/panel" ]'
+check "uninstall removes the layer links" '[ ! -L "$T/.claude/tools" ]'
 check "uninstall leaves no repo link behind" \
   '[ -z "$(find "$T" -type l \( -lname "$REPO/*" -o -lname "$LAYER/*" \))" ]'
 

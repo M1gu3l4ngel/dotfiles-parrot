@@ -60,7 +60,7 @@ interval = 86400
   capitals.
 - No commented-out code: git keeps it.
 - `TODO` only with the condition that ends it (`TODO: remove when …`); the
-  pending work itself goes to `docs/tasks.md`.
+  pending work itself is a GitHub issue.
 - Nerd Font icons are never written as literal characters, not even in a
   comment: they are named by code point (`U+F329 nf-linux-parrot`).
 
@@ -78,7 +78,6 @@ interval = 86400
 | Script output (`install.sh`, `uninstall.sh`, `bootstrap.sh`, `70-system/setup.sh`, `tools/`) and CI step names | English | One text for both documentation languages to quote as is |
 | Test names | English | They are code, and CI prints them |
 | Text the desktop shows (notifications, rofi menus, polybar labels) | Spanish | It is the interface its user reads, not code |
-| Task panel text and the headings it reads from `docs/tasks.md` | Spanish | `docs/tasks.md` is written in Spanish |
 
 ## What is not commented
 

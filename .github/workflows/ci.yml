@@ -1,6 +1,6 @@
 # On every push to main and every pull request, runs tools/check.sh: shell syntax, shellcheck and
-# shfmt, zsh, Lua, JSON, sudoers, XKB, public repo hygiene, the bilingual docs, the task panel
-# format, the install tests and gitleaks over the whole history. The same as ./tools/check.sh
+# shfmt, zsh, Lua, JSON, sudoers, XKB, public repo hygiene, the bilingual docs, the
+# comments, the install tests and gitleaks over the whole history. The same as ./tools/check.sh
 # locally. node comes with the runner: there is no package.json to pin it in.
 
 name: CI
@@ -35,7 +35,7 @@ jobs:
           # Leaves no GitHub token in the runner's .git/config.
           persist-credentials: false
 
-      # The docs and panel checkers and the Claude Code layer the install tests link come from
+      # The docs and comments checkers and the Claude Code layer the install tests link come from
       # dotfiles-windows, pinned to a commit like the actions: a new version there cannot change
       # what passes here until this SHA moves.
       - name: Check out the Claude Code layer (dotfiles-windows)

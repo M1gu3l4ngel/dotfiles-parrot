@@ -26,7 +26,7 @@ el CI:
 ./tools/check.sh
 ```
 
-Las comprobaciones de la documentación, del panel de tareas y de los tests de instalación
+Las comprobaciones de la documentación, de los comentarios y de los tests de instalación
 necesitan dotfiles-windows clonado en `~/dotfiles-windows` (`bootstrap.sh` lo clona); sin él se
 omiten en local y solo las ejecuta el CI.
 
@@ -56,9 +56,8 @@ Para ver qué cambiaría el instalador en tu máquina sin cambiar nada:
   (`check-docs.mjs` de dotfiles-windows) lo comprueba, enlaces y anclas incluidos.
 - **Inglés** en los comentarios de código, la salida de los scripts y los nombres de los pasos
   del CI y de los tests, según [docs/contributing/comments.es.md](docs/contributing/comments.es.md).
-  El texto que muestra el escritorio (notificaciones, menús de rofi), las reglas de
-  `.claude/rules/` y las listas de tareas (`docs/tasks.md`, `docs/backlog.md`) van solo en
-  español.
+  El texto que muestra el escritorio (notificaciones, menús de rofi) y las reglas de
+  `.claude/rules/` van solo en español.
 - **Iconos como escapes:** los glifos de Nerd Font se escriben como escapes UTF-8
   (`$'\xef\x8c\xa9'`), nunca como caracteres literales, que las herramientas de edición pierden.
 - **Documentación sobria:** sin emojis, comandos que se copian y funcionan tal cual.

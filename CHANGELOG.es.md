@@ -8,6 +8,11 @@ siguen [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Eliminado
+
+- El panel de tareas: `docs/tasks.md`, `.claude/panel.json` y la comprobación de
+  su formato. Lo pendiente es un issue de GitHub por tarea.
+
 ## [2.1.0] - 2026-11-25
 
 La identidad de git ya no viene del repo, así que un clon de la 2.0.0 la pierde
