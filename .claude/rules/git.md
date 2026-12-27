@@ -22,6 +22,6 @@
   organizaciones) vive en `~/.gitconfig.local`, nunca en el repo; `bootstrap.sh`
   escribe ahí la identidad (`--git-name`, `--git-email`). Nunca
   `git config --global`: `~/.gitconfig` es el enlace al repo público.
-- Para borrar archivos versionados: confirmarlo antes con el usuario, `rm` de
-  los archivos y `git add` de sus rutas (el hook global bloquea `git rm`), y
-  comprobar después con `git show --stat HEAD` que el borrado entró en el commit.
+- Para borrar archivos versionados: `git rm` de sus rutas, con la confirmación
+  que pide la regla global «Confirmar antes de borrar», y comprobar después con
+  `git show --stat HEAD` que el borrado entró en el commit.

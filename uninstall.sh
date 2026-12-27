@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Undoes install.sh: removes the links that point to this repo and restores the .pre-dotfiles.bak
 # copy install.sh kept of each original file. Only this repo's links are touched: a real file or a
-# link elsewhere stays as it is. It does not remove apt packages, undo 70-system/setup.sh's
+# link elsewhere stays as it is. It also takes the Claude Code layer's hooks out of
+# ~/.claude/settings.json. It does not remove apt packages, undo 70-system/setup.sh's
 # hardening or the settings install.sh applies without links (GTK4 dark mode, default file manager,
 # indexer turned off). A second run finds nothing to remove.
 
@@ -29,8 +30,9 @@ usage() {
   cat <<'EOF'
 Usage: ./uninstall.sh [--dry-run]
 
-  (no option)  removes the links of this repo and of the Claude Code layer and
-               restores the .pre-dotfiles.bak copies
+  (no option)  removes the links of this repo and of the Claude Code layer,
+               restores the .pre-dotfiles.bak copies and takes the layer's
+               hooks out of ~/.claude/settings.json
   --dry-run    shows what it would do, changing nothing
   -h, --help   this help
 EOF
@@ -105,6 +107,20 @@ unlink_target() {
 for link in "${LINKS[@]}"; do
   unlink_target "${link%%|*}" "${link#*|}"
 done
+while IFS= read -r link; do
+  unlink_target "" "$link"
+done < <(dead_links)
+
+# After the links: the tool takes out of settings.json the hooks whose file is gone. Left there, the
+# guard without its file would stop every command of Claude Code.
+SETTINGS_TOOL="$CLAUDE_LAYER_DIR/tools/install-settings.mjs"
+if [ "$DRY_RUN" -eq 1 ]; then
+  ok "Would take the hooks left without their file out of ~/.claude/settings.json"
+elif [ -f "$SETTINGS_TOOL" ] && command -v node >/dev/null; then
+  node "$SETTINGS_TOOL" --uninstall
+else
+  warn "Hooks not removed from ~/.claude/settings.json: $(short "$SETTINGS_TOOL") or node is missing"
+fi
 
 if [ "$DRY_RUN" -eq 1 ]; then
   ok "Would remove $REMOVED links and restore $RESTORED copies"

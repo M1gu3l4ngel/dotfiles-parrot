@@ -80,3 +80,24 @@ link_state() {
   done
   echo foreign
 }
+
+# Prints, one per line, the links of ours whose file is gone and that LINKS no longer names: a hook
+# or a rule the layer removed or renamed. Only the folders where LINKS puts something are looked at,
+# so call it after add_claude_layer_links.
+dead_links() {
+  local link folder target
+  local -A wanted=() folders=()
+  for link in "${LINKS[@]}"; do
+    target=${link#*|}
+    wanted[$target]=1
+    folders[${target%/*}]=1
+  done
+  for folder in "${!folders[@]}"; do
+    for target in "$folder"/* "$folder"/.[!.]*; do
+      if [ -L "$target" ] && [ ! -e "$target" ] && [ -z "${wanted[$target]:-}" ] &&
+        [ "$(link_state "" "$target")" = stale ]; then
+        printf '%s\n' "$target"
+      fi
+    done
+  done
+}

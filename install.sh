@@ -145,6 +145,10 @@ check_installation() {
     [ "$state" = ok ] || bad=$((bad + 1))
     printf '  %-11s %s\n' "${labels[$state]}" "$(short "${link#*|}")"
   done
+  while IFS= read -r link; do
+    printf '  %-11s %s\n' DEAD "$(short "$link")"
+    bad=$((bad + 1))
+  done < <(dead_links)
   if [ "$(git -C "$DOTFILES_DIR" config --get core.hooksPath)" = githooks ]; then
     printf '  %-11s %s\n' ok "git post-merge on"
   else
@@ -203,6 +207,11 @@ for link in "${LINKS[@]}"; do
   create_symlink "${link%%|*}" "${link#*|}"
 done
 
+# Before the settings merge below, which drops the hooks whose file is gone.
+while IFS= read -r link; do
+  change "Removed a link to a file that is gone: $(short "$link")" rm -- "$link"
+done < <(dead_links)
+
 # bspwmrc loads ~/.config/wallpaper.jpg. Only linked when there is none, so a wallpaper of the
 # user's survives a second run.
 if [ ! -e "$HOME/.config/wallpaper.jpg" ] && [ ! -L "$HOME/.config/wallpaper.jpg" ]; then
@@ -251,10 +260,11 @@ if [ ! -f "$STATE_DIR/target" ] && [ ! -f "$OLD_STATE_DIR/target" ]; then
 fi
 
 # Merged, never linked: it holds this machine's home and what Claude Code writes on it. The tool
-# adds the template's missing hooks, rules and status line with a dated backup.
+# registers the template's hooks and rules and drops the hooks whose file is gone, with a dated
+# backup.
 if [ "$LAYER" = yes ]; then
   if [ "$MODE" = dry-run ]; then
-    node "$SETTINGS_TOOL" --check >/dev/null || planned "Would merge what is missing into ~/.claude/settings.json (details: ./install.sh --check)"
+    node "$SETTINGS_TOOL" --check >/dev/null || planned "Would bring ~/.claude/settings.json up to date with its template (details: ./install.sh --check)"
   else
     node "$SETTINGS_TOOL"
   fi

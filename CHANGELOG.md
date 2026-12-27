@@ -6,8 +6,29 @@ Notable changes to the project. The format follows
 
 ## [Unreleased]
 
+**To update:** pull `~/dotfiles-windows` first and this repo after it. The
+second pull runs `install.sh`, which links the current Claude Code layer. It
+needs Claude Code 2.1.295 or later (`claude --version`), which `bootstrap.sh`
+only installs when it is missing: update an older one with `claude update`. If
+Claude Code stops every command because a hook is missing, run `./install.sh`
+from `~/dotfiles` in a normal terminal.
+
+### Added
+
+- `install.sh` removes the links in `~/.claude` to files the Claude Code layer
+  no longer has, and `--check` reports them.
+- `uninstall.sh` takes the layer's hooks out of `~/.claude/settings.json`.
+  Without their files they would stop every command of Claude Code.
+
+### Changed
+
+- The documentation is in English only, and long tables are shorter or lists.
+- The Claude Code layer is the current one of dotfiles-windows: one guard for
+  every command (`floor-guard`), `follow-ci` and `session-sync`.
+
 ### Removed
 
+- The Spanish copy of each document (`X.es.md`) and the language selectors.
 - The task panel: `docs/tasks.md`, `.claude/panel.json` and its format check.
   Pending work is one GitHub issue per task.
 

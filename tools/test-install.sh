@@ -114,10 +114,44 @@ check "a failed ln puts the original back" \
 rm "$T/.config/dunst"
 run "$REPO/install.sh"
 
+# A hook the layer no longer has: its link stays behind and settings.json still calls it. A broken
+# link of the user's, to a file outside both repos, is not ours to remove.
+SETTINGS="$T/.claude/settings.json"
+ln -s "$LAYER/hooks/gone.mjs" "$T/.claude/hooks/gone.mjs"
+ln -s "$WORK/not-ours.mjs" "$T/.claude/hooks/not-ours.mjs"
+node -e '
+  const fs = require("node:fs");
+  const [file, hook] = process.argv.slice(1);
+  const settings = JSON.parse(fs.readFileSync(file, "utf8"));
+  settings.hooks.Stop = [...(settings.hooks.Stop ?? []), { hooks: [{ type: "command", command: `node "${hook}"` }] }];
+  fs.writeFileSync(file, JSON.stringify(settings));
+' "$SETTINGS" "$T/.claude/hooks/gone.mjs"
+
+run "$REPO/install.sh" --check
+check "check names a link whose file is gone and exits 1" \
+  '[ $CODE -eq 1 ] && grep -q "DEAD *~/.claude/hooks/gone.mjs" "$OUT" && ! grep -q "not-ours" "$OUT"'
+
+run "$REPO/install.sh" --dry-run
+check "dry run names the dead link and keeps it" \
+  'grep -q "Pending: Removed a link.*gone.mjs" "$OUT" && [ -L "$T/.claude/hooks/gone.mjs" ]'
+
+run "$REPO/install.sh"
+check "install removes the dead link and its hook" \
+  '[ ! -L "$T/.claude/hooks/gone.mjs" ] && ! grep -q "gone.mjs" "$SETTINGS"'
+check "install keeps a broken link that is not ours" '[ -L "$T/.claude/hooks/not-ours.mjs" ]'
+
+run "$REPO/install.sh" --check
+check "check is clean again after removing the dead link" '[ $CODE -eq 0 ]'
+
+ln -s "$LAYER/hooks/gone.mjs" "$T/.claude/hooks/gone.mjs"
+cp "$SETTINGS" "$WORK/settings-before.json"
 run "$REPO/uninstall.sh" --dry-run
-check "uninstall dry run changes nothing" '[ -L "$T/.zshrc" ] && [ -e "$T/.zshrc.pre-dotfiles.bak" ]'
+check "uninstall dry run changes nothing" \
+  '[ -L "$T/.zshrc" ] && [ -e "$T/.zshrc.pre-dotfiles.bak" ] && cmp -s "$SETTINGS" "$WORK/settings-before.json"'
 
 run "$REPO/uninstall.sh"
+check "uninstall takes the layer hooks out of settings.json" \
+  '[ $CODE -eq 0 ] && [ -f "$SETTINGS" ] && ! grep -q "$T/.claude/hooks/" "$SETTINGS"'
 check "uninstall restores the original file" '[ ! -L "$T/.zshrc" ] && [ "$(cat "$T/.zshrc")" = mine ]'
 check "uninstall removes the layer links" '[ ! -L "$T/.claude/tools" ]'
 check "uninstall leaves no repo link behind" \

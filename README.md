@@ -166,7 +166,8 @@ To see first what it would link, back up or set, without changing anything:
 ```
 
 To see the state of every link (`ok`, `MISSING`, `STALE` for an old repo path,
-`FOREIGN` for a file not from the repo), of the `post-merge` hook and of
+`FOREIGN` for a file not from the repo, `DEAD` for a leftover link whose file
+is gone), of the `post-merge` hook and of
 `~/.claude/settings.json`. It exits with 1 if something is not right:
 
 ```bash
@@ -211,8 +212,12 @@ also runs `install.sh` on its own (`githooks/post-merge`), and that covers the
 rest:
 
 - New or moved configs (`lib/links.sh`) are linked.
-- New Claude Code hooks are merged into `~/.claude/settings.json`, with a
-  backup first and without touching anything else in the file.
+- Links in `~/.claude` to a file that the Claude Code layer no longer has are
+  removed.
+- The layer's Claude Code hooks are registered in `~/.claude/settings.json` as
+  its template says, with a backup first. Your own hooks stay as they are.
+- A pull in `~/dotfiles-windows` does not run this repo's installer: run
+  `./install.sh` after it.
 - If the pull changed `bootstrap.sh` or `60-apps/apt.txt`, run `./bootstrap.sh`
   yourself; if it changed `70-system/`, run `sudo ./70-system/setup.sh`.
   Installing programs and touching `/etc` are never automatic.
@@ -318,7 +323,9 @@ As a regular user, from `~/dotfiles`:
 3. Log out and back in to use the original configuration.
 
 It only removes links from this repo: if a target holds a file of yours, it
-leaves it and warns. It does not uninstall packages or revert the
+leaves it and warns. It also takes the layer's hooks out of
+`~/.claude/settings.json`, with a backup: without their files they would stop
+every command of Claude Code. It does not uninstall packages or revert the
 `70-system/setup.sh` hardening, nor the settings `install.sh` applies without
 links (GTK4 dark mode, Nautilus as the folder handler, file indexer disabled).
 Dated copies (`.pre-dotfiles.bak.<date>`), from reinstalls, are not restored:
