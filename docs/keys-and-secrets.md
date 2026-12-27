@@ -1,5 +1,3 @@
-**English** | [Español](keys-and-secrets.es.md)
-
 # Keys and secrets
 
 SSH keys (GitHub authentication), GPG (commit signing and encryption) and
@@ -185,7 +183,8 @@ agent ([15-git/README.md](../15-git/README.md)):
   restarts the count.
 - `max-cache-ttl 7200`: 2 hours since you typed it, even while in use.
 
-The same values as on Windows. After editing the file, reload the agent:
+Windows keeps it longer (24 hours). After editing the file, reload the agent,
+which also forgets the cached passphrase:
 
 ```bash
 gpg-connect-agent reloadagent /bye
@@ -266,12 +265,14 @@ the key was already on a public keyserver, it stays there with the UID.
 
 ### Troubleshooting
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| GitHub shows "Unverified: the email in this signature doesn't match the committer email" | The key has no UID with `<your-noreply>` | Add it (case B) and upload the key again |
-| `gpg failed to sign the data` over SSH | `GPG_TTY` is not set, so the agent does not know which terminal to ask on | `.zshrc` sets it: open the shell again with `exec zsh` |
-| It asks for the passphrase on every commit | The agent is not reading `gpg-agent.conf` | `gpg-connect-agent reloadagent /bye`, and `./install.sh --check` to see the link |
-| `git log` shows `E` on a commit from another machine | Its public key is not imported | [Verify commits made on another machine](#verify-commits-made-on-another-machine) |
+- **GitHub shows "Unverified: the email in this signature doesn't match the committer email":** the
+  key has no UID with `<your-noreply>`. Add it (case B) and upload the key again.
+- **`gpg failed to sign the data` over SSH:** `GPG_TTY` is not set, so the agent does not know which
+  terminal to ask on. `.zshrc` sets it: open the shell again with `exec zsh`.
+- **It asks for the passphrase on every commit:** the agent is not reading `gpg-agent.conf`. Run
+  `gpg-connect-agent reloadagent /bye`, and `./install.sh --check` to see the link.
+- **`git log` shows `E` on a commit from another machine:** its public key is not imported. See
+  [Verify commits made on another machine](#verify-commits-made-on-another-machine).
 
 ## pass (secrets manager)
 

@@ -1,5 +1,3 @@
-**English** | [Español](anonymity.es.md)
-
 # Anonymity through Tor
 
 Sends all system traffic through the Tor network with one shortcut, blocks
@@ -49,8 +47,8 @@ the same service, so it never stays green after a reboot or a manual
 |---|---|---|
 | `anonsurf start` | Redirects TCP and DNS to Tor and turns IPv6 off with `sysctl` | Hides the real IP |
 | IPv6 to DROP | Blocks all IPv6 traffic | A second barrier if anything brings IPv6 back on an interface |
-| Outgoing ICMP to DROP | Blocks ping and traceroute | Tor only carries TCP, and this rule does not depend on anonsurf's |
-| Check | Queries `check.torproject.org` and requires `IsTor: true` | Verify the real exit, not just that Tor is running |
+| Outgoing ICMP to DROP | Blocks ping and traceroute | Tor only carries TCP; it does not depend on anonsurf |
+| Check | Queries `check.torproject.org` and requires `IsTor: true` | Tor may run without being the exit |
 
 The IPv6 and ICMP rules live in `70-system/sbin/anon-harden`. The sudoers rule
 allows that script with fixed arguments and never `iptables` directly:
@@ -98,9 +96,12 @@ the two rounds.
 |---|---|---|
 | `https://check.torproject.org` | "You are not using Tor" | "Congratulations. This browser is configured to use Tor" |
 | `https://ipleak.net` (top) | Your real IP | An IP that is not yours |
-| `https://ipleak.net` ("DNS Addresses" section, wait until it finishes) | Your ISP's DNS servers | 0 servers detected: your real DNS does not show up |
+| `https://ipleak.net` ("DNS Addresses") | Your ISP's DNS servers | 0 servers detected |
 | `https://browserleaks.com/webrtc` | "No Leak" | "No Leak" |
 | `https://browserleaks.com/javascript` | Time zone `Atlantic/Reykjavik` | Time zone `Atlantic/Reykjavik` |
+
+Wait until the "DNS Addresses" section finishes: 0 servers means that your real
+DNS does not show up.
 
 If with anonymity off the sites do detect your real IP, the test works; if
 with anonymity on they do not, the protection works too.
@@ -156,7 +157,7 @@ No rule with the comment `anon_toggle_icmp` must show up.
 | Symptom | Cause | Fix |
 |---|---|---|
 | "AnonSurf no arrancó" | The sudoers rule is missing | `sudo ./70-system/setup.sh` from `~/dotfiles` |
-| "No se confirmó salida por Tor" | Tor did not finish connecting or the network blocks it | Wait a minute and turn it on again |
+| "No se confirmó salida por Tor" | Tor is still connecting, or is blocked | Wait a minute and turn it on again |
 | The button does not change color | polybar is not reading the state | `~/.config/polybar/launch.sh` |
 | "Ya hay un cambio en curso" | Another turn on or off has not finished | Wait for its notification |
 

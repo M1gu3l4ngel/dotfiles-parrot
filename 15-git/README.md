@@ -1,13 +1,15 @@
-**English** | [Español](README.es.md)
-
 # 15-git
 
 git's identity and commit signing, and the GPG agent that keeps the key unlocked.
 
 | Path | Linked to | What it is |
 |---|---|---|
-| `gitconfig` | `~/.gitconfig` | Signed commits and tags and `main` as the default branch, what can be public; it includes `~/.gitconfig.local` |
-| `gnupg/.gnupg/gpg-agent.conf` | `~/.gnupg/gpg-agent.conf` | GPG agent: graphical passphrase dialog and cache (10 minutes idle, 2 hours at most) |
+| `gitconfig` | `~/.gitconfig` | What can be public: signing and the default branch |
+| `gnupg/.gnupg/gpg-agent.conf` | `~/.gnupg/gpg-agent.conf` | GPG agent: passphrase dialog and cache |
+
+`gitconfig` signs commits and tags, makes `main` the default branch and includes
+`~/.gitconfig.local`. The agent asks for the passphrase in a graphical dialog and keeps it for 10
+minutes without use, 2 hours at most.
 
 `install.sh` creates the links. Only the agent's file is linked: `~/.gnupg` holds the private keys
 and stays a real folder with mode 700, outside any repo.

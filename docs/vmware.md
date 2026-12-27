@@ -1,5 +1,3 @@
-**English** | [Español](vmware.es.md)
-
 # VMware
 
 Requirements and settings to run the setup in a VMware VM.

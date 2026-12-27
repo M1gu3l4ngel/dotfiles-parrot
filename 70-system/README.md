@@ -1,5 +1,3 @@
-**English** | [Español](README.es.md)
-
 # 70-system/
 
 Configuration and hardening outside `$HOME` that the main `install.sh`

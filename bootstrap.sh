@@ -451,7 +451,7 @@ print_next_steps() {
     4. pass (secrets manager):
          pass init <fingerprint> && pass git init
 
-    Details of each step in README.md (in Spanish: README.es.md).
+    Details of each step in README.md.
 EOF
 }
 

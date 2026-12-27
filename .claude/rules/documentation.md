@@ -9,28 +9,15 @@ Aplica a los `README`, `CONTRIBUTING`, `CHANGELOG` y `docs/`. No a
 `CLAUDE.md` ni a `.claude/rules/` (instrucciones para el agente, solo en
 español) ni a `30-editor/nvim/.config/nvim/README.md` (protegido).
 
-## Idioma: toda la documentación es bilingüe
+## Idioma: solo inglés
 
-- Pareja por documento: `X.md` en inglés (el nombre que reconoce GitHub y el
-  que ve el visitante) y `X.es.md` en español, en la misma carpeta. Nombres de
-  archivo en inglés. Un documento nuevo nace con su pareja.
-- Línea 1, el selector: `**English** | [Español](X.es.md)` en el inglés y
-  `[English](X.md) | **Español**` en el español.
-- Mismo contenido y misma estructura: secciones, tablas, listas y enlaces en
-  el mismo orden. Cada idioma enlaza a su idioma (`x.es.md` desde el
-  español); las anclas siguen al título traducido.
-- Se traduce el texto, incluido el `alt` de imágenes y badges (lo leen los
-  lectores de pantalla). Los bloques de código son idénticos byte a byte:
-  comandos, rutas, URLs y placeholders en inglés neutro (`<user>`,
-  `<your-noreply>`), explicados en el texto de cada idioma. Los textos que
-  muestra el programa (notificaciones, salidas) se citan tal cual.
-- Un cambio en uno va también al otro, en el mismo commit.
-  `tools/check.sh` (`check-docs.mjs` de dotfiles-windows) falla si falta una pareja o un
-  selector, si difieren títulos, filas de tabla, elementos de lista, enlaces
-  o bloques de código, o si hay enlaces o anclas rotos.
-- Fuera de la documentación: comentarios de código, salida de los scripts,
-  nombres de los pasos del CI y de los tests, y mensajes de commit, solo en
-  inglés (ver `style.md` y `git.md`).
+- Lo dice la regla global: sin copia `X.es.md` ni selector de idioma.
+  `tools/check.sh` (`check-docs.mjs` de dotfiles-windows) falla ante una copia,
+  un selector, un enlace o un ancla rotos, o una fila de tabla de más de 120
+  caracteres: esa fila pasa a lista.
+- Placeholders en inglés neutro (`<user>`, `<your-noreply>`), explicados en el
+  texto. Lo que muestra el escritorio en español (notificaciones, menús) se
+  cita tal cual.
 
 ## Estilo
 

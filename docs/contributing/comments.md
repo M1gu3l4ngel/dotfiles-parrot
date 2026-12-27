@@ -1,5 +1,3 @@
-**English** | [Español](comments.es.md)
-
 # Code comments
 
 How comments are written in this repo: shell scripts, zsh, Lua (Neovim), the
@@ -75,9 +73,9 @@ interval = 86400
 
 | Text | Language | Why |
 |---|---|---|
-| Script output (`install.sh`, `uninstall.sh`, `bootstrap.sh`, `70-system/setup.sh`, `tools/`) and CI step names | English | One text for both documentation languages to quote as is |
+| Script output and CI step names | English | The documentation, in English, quotes them as they are |
 | Test names | English | They are code, and CI prints them |
-| Text the desktop shows (notifications, rofi menus, polybar labels) | Spanish | It is the interface its user reads, not code |
+| Notifications, rofi menus and polybar labels | Spanish | The interface its user reads, not code |
 
 ## What is not commented
 

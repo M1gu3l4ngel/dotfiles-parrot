@@ -1,5 +1,5 @@
 # On every push to main and every pull request, runs tools/check.sh: shell syntax, shellcheck and
-# shfmt, zsh, Lua, JSON, sudoers, XKB, public repo hygiene, the bilingual docs, the
+# shfmt, zsh, Lua, JSON, sudoers, XKB, public repo hygiene, the docs, the
 # comments, the install tests and gitleaks over the whole history. The same as ./tools/check.sh
 # locally. node comes with the runner: there is no package.json to pin it in.
 
@@ -42,7 +42,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: M1gu3l4ngel/dotfiles-windows
-          ref: 9517b053008f0e76362ec4ea3427183cfcc80995
+          ref: 17d423127cf50b30f1e2e6bbea03d5ee25f18d6d # v2.0.0
           path: .ci/dotfiles-windows
           persist-credentials: false
 

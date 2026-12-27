@@ -1,5 +1,3 @@
-**English** | [Español](README.es.md)
-
 # 10-shell
 
 The shell and its prompt. zsh loads the same oh-my-posh theme as PowerShell in
@@ -8,8 +6,16 @@ on both machines.
 
 | Path | Linked to | What it is |
 |---|---|---|
-| `zsh/.zshrc` | `~/.zshrc` | Interactive zsh: history, apt plugins (autosuggestions and syntax highlighting), `bat` and `lsd` aliases, `settarget` and `cleartarget` for the polybar target, `demo` for screenshots and nvm loaded on first use |
+| `zsh/.zshrc` | `~/.zshrc` | Interactive zsh |
 | `oh-my-posh/capr4n.omp.json` | Read in place | Prompt theme, shared with dotfiles-windows |
+
+`.zshrc` sets up:
+
+- the history, and the autosuggestions and syntax highlighting plugins from apt;
+- the `bat` and `lsd` aliases;
+- `settarget` and `cleartarget`, for the target that polybar shows;
+- `demo`, for screenshots;
+- nvm, loaded on first use.
 
 `install.sh` creates the link. `.zshrc` finds the theme through its own link, so the repo works
 cloned in any folder.

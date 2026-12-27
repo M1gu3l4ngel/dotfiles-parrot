@@ -14,7 +14,7 @@ Los componentes van en carpetas numeradas por capa, como en dotfiles-windows:
 En este repo los **comentarios de código, las salidas de los scripts, los nombres de los pasos
 del CI y los nombres de los tests van en inglés**, con la forma de
 `docs/contributing/comments.md`, como dice también la regla global de `~/.claude/CLAUDE.md`.
-Siguen en español: los `.es.md`, este archivo, `.claude/rules/` y los textos que ve el usuario en
+La documentación también va solo en inglés. Siguen en español: este archivo, `.claude/rules/` y los textos que ve el usuario en
 el escritorio (notificaciones, menús de rofi). `./tools/check.sh` falla ante un comentario en
 español.
 

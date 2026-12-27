@@ -10,8 +10,8 @@
 #   4. Syntax of Neovim's Lua config
 #   5. Valid JSON (oh-my-posh theme, lazy-lock, VSCodium)
 #   6. The sudoers rule and the XKB keymap (visudo and xkbcomp)
-#   7. Public repo hygiene: no font binaries, /home/<user> paths or CRLF; bilingual docs in sync
-#      and comments in English (dotfiles-windows tools); install tests (tools/test-install.sh)
+#   7. Public repo hygiene: no font binaries, /home/<user> paths or CRLF; docs and comments
+#      in English (dotfiles-windows tools); install tests (tools/test-install.sh)
 #   8. Secrets in the whole history with gitleaks (if installed)
 #
 # A missing tool is reported and skipped locally; CI installs all of them. Exits non-zero if any
@@ -196,15 +196,13 @@ layer_check() {
   fi
 }
 
-# Each X.md (English) has its X.es.md (Spanish) with the same structure, links and code blocks,
-# and --community public fails if a file a public repo carries is missing (SECURITY, the code of
-# conduct, the .github templates). nvim's README is NvChad's, protected and English only.
+# Documents in English only, with links and anchors that work, and every file a repo carries
+# (SECURITY, the code of conduct, the .github templates). nvim's README is NvChad's, protected.
 layer_check "check-docs" \
-  node "$LAYER_DIR/tools/check-docs.mjs" . --community public \
-  --exclude 30-editor/nvim/.config/nvim/README.md
+  node "$LAYER_DIR/tools/check-docs.mjs" . --exclude 30-editor/nvim/.config/nvim/README.md
 # Comments, script output and test names stay in English. The checker lists its exemptions after
 # the verdict; they are dropped here so the verdict is the line layer_check reports.
-# shellcheck disable=SC2317 # Reached through layer_check, which shellcheck cannot follow.
+# shellcheck disable=SC2317,SC2329 # Reached through layer_check, which shellcheck cannot follow.
 check_comments() {
   local out code
   out=$(node "$LAYER_DIR/tools/check-comments.mjs" .)

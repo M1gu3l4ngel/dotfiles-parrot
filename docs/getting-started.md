@@ -1,5 +1,3 @@
-**English** | [Español](getting-started.es.md)
-
 # Getting started
 
 From an empty VM to the finished desktop, in order. Each step is short and

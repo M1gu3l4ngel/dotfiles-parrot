@@ -1,5 +1,3 @@
-**English** | [Español](README.es.md)
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/dotfiles-parrot-lockup-white.svg">
@@ -44,14 +42,14 @@ each file is, where it is linked, how to reload it and what not to touch.
 
 | Folder | Contents |
 |---|---|
-| `10-shell/` | zsh and the oh-my-posh prompt, shared with Windows ([10-shell/README.md](10-shell/README.md)) |
-| `15-git/` | git identity, commit signing and the GPG agent ([15-git/README.md](15-git/README.md)) |
-| `20-terminal/` | kitty ([20-terminal/README.md](20-terminal/README.md)) |
-| `25-desktop/` | bspwm, sxhkd, polybar, picom, rofi, dunst, GTK4, keymap and the polybar scripts ([25-desktop/README.md](25-desktop/README.md)) |
-| `30-editor/` | Neovim with NvChad and VSCodium ([30-editor/README.md](30-editor/README.md)) |
-| `40-format/` | Global Prettier and EditorConfig style for projects without their own ([40-format/README.md](40-format/README.md)) |
-| `60-apps/` | The apt package list that `bootstrap.sh` installs ([60-apps/README.md](60-apps/README.md)) |
-| `70-system/` | Hardening as root copies: firewall, sudoers, Firefox, apt, login screen ([70-system/README.md](70-system/README.md)) |
+| [`10-shell/`](10-shell/README.md) | zsh and the oh-my-posh prompt, shared with Windows |
+| [`15-git/`](15-git/README.md) | git identity, commit signing and the GPG agent |
+| [`20-terminal/`](20-terminal/README.md) | kitty |
+| [`25-desktop/`](25-desktop/README.md) | bspwm, sxhkd, polybar, picom, rofi, dunst, GTK4 and keymap |
+| [`30-editor/`](30-editor/README.md) | Neovim with NvChad and VSCodium |
+| [`40-format/`](40-format/README.md) | Prettier and EditorConfig style for projects without their own |
+| [`60-apps/`](60-apps/README.md) | The apt package list that `bootstrap.sh` installs |
+| [`70-system/`](70-system/README.md) | Hardening: firewall, sudoers, Firefox, apt, login screen |
 
 And around them:
 
@@ -141,9 +139,9 @@ each step would do, without sudo, downloads or changes.
 | 3 | Official Neovim in `/opt`, linked as `/usr/local/bin/nvim` |
 | 4 | oh-my-posh (prompt) in `~/.local/bin/` |
 | 5 | nvm, Node 24, pnpm and Claude Code |
-| 6 | Clones [dotfiles-windows](https://github.com/M1gu3l4ngel/dotfiles-windows) in `~/dotfiles-windows`, the source of the Claude Code layer |
+| 6 | A clone of dotfiles-windows in `~/dotfiles-windows`, the source of the Claude Code layer |
 | 7 | Config symlinks in `~/.config/` and `~/.claude/` and the merge of `~/.claude/settings.json` (`install.sh`) |
-| 8 | git identity in `~/.gitconfig.local`, if the machine has none: `--git-name` and `--git-email`, the owner's by default |
+| 8 | git identity in `~/.gitconfig.local`, if missing: `--git-name` and `--git-email` (default: the owner's) |
 | 9 | VSCodium extensions from Open VSX (`30-editor/vscodium/extensions.txt`) |
 | 10 | System hardening (`70-system/setup.sh`): firewall, sudoers, automatic patches, login screen |
 | 11 | zsh as the default shell |
@@ -337,12 +335,12 @@ they come from `50-claude/links.json` of the
 | Symptom | Cause | Fix |
 |---|---|---|
 | Black screen or bspwm does not start on login | Wayland session | Pick the `bspwm` session at login |
-| The desktop is slow when switching workspaces | VM without 3D acceleration | Enable it in VMware ([docs/vmware.md](docs/vmware.md)) |
+| Switching workspaces is slow | VM without 3D acceleration | Enable it ([docs/vmware.md](docs/vmware.md)) |
 | `glxinfo` says `Accelerated: no` | False positive from the VMware driver | Check the renderer: `SVGA3D` is correct |
 | Icons show as squares | Nerd Fonts missing | Run `./bootstrap.sh` again |
 | A `.zshrc` change does not apply | Each terminal keeps what it loaded at startup | `exec zsh` in that terminal |
-| keychain asks for the passphrase in every terminal | The SSH key is not named `id_ed25519` | Change the name in the keychain line of `10-shell/zsh/.zshrc` |
-| Anonymity fails with "AnonSurf no arrancó" | The sudoers rule is missing | `sudo ./70-system/setup.sh` from `~/dotfiles` |
+| keychain asks in every terminal | The SSH key is not named `id_ed25519` | Change the name in `10-shell/zsh/.zshrc` |
+| Anonymity: "AnonSurf no arrancó" | The sudoers rule is missing | `sudo ./70-system/setup.sh` from `~/dotfiles` |
 | Notifications appear at the top and in blue | dunst started before its config existed | `dunstctl reload` |
 | polybar uses a lot of CPU | A module with `interval = 0` | Use an interval greater than 0 |
 

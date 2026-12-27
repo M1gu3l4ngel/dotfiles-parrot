@@ -1,5 +1,3 @@
-**English** | [Español](customization.es.md)
-
 # Customization
 
 Common look-and-feel changes. Unless noted otherwise, run them as a regular
@@ -11,14 +9,21 @@ editing one edits the repo.
 Rules that every component follows. When you change something, keep to them
 so the desktop still looks like one piece.
 
-| Element | Value | Where |
-|---|---|---|
-| Palette | Monokai Soda (kitty's) | `25-desktop/scripts/.config/scripts/palette.sh`, `25-desktop/polybar/.config/polybar/colors.ini`, `25-desktop/rofi/.config/rofi/themes/monokai-soda.rasi`, `gtk/.config/gtk-4.0/gtk.css`, `30-editor/vscodium/settings.json` |
-| Font | CaskaydiaCove Nerd Font everywhere; Hack only for the Parrot logo | `kitty.conf`, `current.ini`, `workspace.ini`, `dunstrc`, `monokai-soda.rasi` |
-| Text size | 12 pt (16 px) in bars, menu and kitty (same as Windows Terminal) | |
-| Radii | Windows 10 px; bars, notifications and menu 8 px; inner elements 4 px | `picom.conf`, `current.ini`, `dunstrc`, `monokai-soda.rasi` |
-| Borders | 1 px `#555555` on the focused window and on the bars | `bspwmrc`, `current.ini` |
-| Spacing | 12 px between bars, from the screen edges and between windows | `current.ini`, `bspwmrc` (`window_gap`) |
+- **Palette:** Monokai Soda (kitty's).
+    - `25-desktop/scripts/.config/scripts/palette.sh`
+    - `25-desktop/polybar/.config/polybar/colors.ini`
+    - `25-desktop/rofi/.config/rofi/themes/monokai-soda.rasi`
+    - `25-desktop/gtk/.config/gtk-4.0/gtk.css`
+    - `30-editor/vscodium/settings.json`
+- **Font:** CaskaydiaCove Nerd Font everywhere; Hack only for the Parrot logo. In `kitty.conf`,
+  `current.ini`, `workspace.ini`, `dunstrc` and `monokai-soda.rasi`.
+- **Text size:** 12 pt (16 px) in bars, menu and kitty, the same as Windows Terminal.
+- **Radii:** windows 10 px; bars, notifications and menu 8 px; inner elements 4 px. In
+  `picom.conf`, `current.ini`, `dunstrc` and `monokai-soda.rasi`.
+- **Borders:** 1 px `#555555` on the focused window and on the bars. In `bspwmrc` and
+  `current.ini`.
+- **Spacing:** 12 px between bars, from the screen edges and between windows. In `current.ini` and
+  `bspwmrc` (`window_gap`).
 
 Meaning of the colors in polybar:
 
@@ -192,7 +197,7 @@ CLI, CI), not in the editor settings:
 | File | Linked to | What it formats |
 |---|---|---|
 | `40-format/prettierrc.json` | `~/.prettierrc.json` | Prettier: JS, TS, JSON, CSS, HTML, Markdown and YAML |
-| `40-format/editorconfig` | `~/.editorconfig` | Indentation and line endings of everything else (shell, SQL, TOML, `.env`) |
+| `40-format/editorconfig` | `~/.editorconfig` | Everything else: shell, SQL, TOML, `.env` |
 
 The configuration closest to the file wins, with no merging:
 

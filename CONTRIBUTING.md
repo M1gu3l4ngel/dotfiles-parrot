@@ -1,5 +1,3 @@
-**English** | [Español](CONTRIBUTING.es.md)
-
 # Contributing
 
 Thank you for helping. It is a personal repo, but it follows a standard flow to keep it clean and
@@ -49,9 +47,8 @@ To see what the installer would change on your machine without changing anything
   fixed arguments.
 - **Idempotent scripts:** each step checks whether it is already done, so a script can run
   again without breaking anything.
-- **Documents in pairs:** `X.md` in English and `X.es.md` in Spanish, with the same sections,
-  identical code blocks and the language selector on line 1. `./tools/check.sh`
-  (`check-docs.mjs` from dotfiles-windows) checks it, links and anchors included.
+- **Documents in English only**, with links and anchors that work and table rows of 120
+  characters at most. `./tools/check.sh` (`check-docs.mjs` from dotfiles-windows) checks it.
 - **English** in code comments, script output, CI step names and test names, following
   [docs/contributing/comments.md](docs/contributing/comments.md). The text the desktop shows
   (notifications, rofi menus) and the rules in `.claude/rules/` are Spanish only.
@@ -68,7 +65,7 @@ same for people and for Claude Code, which loads them automatically.
 | [style.md](.claude/rules/style.md) | English comments that explain the why, indentation per format |
 | [git.md](.claude/rules/git.md) | Commit format and which git commands never run |
 | [shell.md](.claude/rules/shell.md) | Shell and zsh scripts |
-| [documentation.md](.claude/rules/documentation.md) | Documentation style and the two-language rule |
+| [documentation.md](.claude/rules/documentation.md) | Documentation style, in English only |
 | [file-edits.md](.claude/rules/file-edits.md) | Nerd Font icons and protected files |
 | [environment.md](.claude/rules/environment.md) | Environment quirks (X11, VMware, polybar, fonts) |
 
@@ -94,8 +91,7 @@ type(scope): summary in the imperative
   explains.
 
 A pull request does one thing and fills in its template. A change people notice adds its line
-under "Unreleased" in [CHANGELOG.md](CHANGELOG.md) and under "Sin publicar" in its Spanish
-pair. CI has to pass: the same checks as `./tools/check.sh`, plus the secrets scan.
+under "Unreleased" in [CHANGELOG.md](CHANGELOG.md). CI has to pass: the same checks as `./tools/check.sh`, plus the secrets scan.
 
 ## License
 

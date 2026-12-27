@@ -1,5 +1,3 @@
-**English** | [Español](firefox.es.md)
-
 # Firefox profiles
 
 Two isolated profiles so your personal identity does not mix with pentesting
@@ -41,14 +39,18 @@ Firefox.
 
 Settings in `70-system/firefox/pentest.user.js` (validated on Firefox ESR 140):
 
-| Block | What it does | Why |
-|---|---|---|
-| No leaks to third parties | No search suggestions, no Safe Browsing, no telemetry or connectivity checks | What you type or visit (client hostnames included) does not go out to search engines, Google or Mozilla. Avoids NDA problems |
-| No unrequested traffic | No link prefetching, DNS prefetching or speculative connections | Firefox does not touch a target unless you ask it to; avoids out-of-scope requests |
-| Scheme left as is | HTTPS-Only and HTTPS-First disabled | In labs almost everything is HTTP (`http://box.htb`); rewriting to HTTPS would change the request you want to test |
-| WebRTC | Disabled | Keeps JavaScript from getting your real IP even behind a VPN |
-| Credentials | Does not save passwords or autofill forms | Test credentials do not stay in the profile and your data does not end up in a target's form |
-| Cleanup on close | Deletes cookies, storage, cache, history, downloads and forms | A clean profile every session. Bookmarks and extensions are kept |
+- **No leaks to third parties:** no search suggestions, Safe Browsing, telemetry or connectivity
+  checks. What you type or visit (client hostnames included) does not go out to search engines,
+  Google or Mozilla, which avoids NDA problems.
+- **No unrequested traffic:** no link prefetching, DNS prefetching or speculative connections.
+  Firefox does not touch a target unless you ask it to, which avoids out-of-scope requests.
+- **Scheme left as is:** HTTPS-Only and HTTPS-First disabled. In labs almost everything is HTTP
+  (`http://box.htb`), and rewriting to HTTPS would change the request you want to test.
+- **WebRTC disabled:** keeps JavaScript from getting your real IP even behind a VPN.
+- **Credentials:** it does not save passwords or autofill forms. Test credentials do not stay in the
+  profile and your data does not end up in a target's form.
+- **Cleanup on close:** deletes cookies, storage, cache, history, downloads and forms, for a clean
+  profile every session. Bookmarks and extensions are kept.
 
 ## What Parrot already applies to both profiles
 
